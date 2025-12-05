@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дашборд - KomekLine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">📞</div>
+            KomekLine
+        </a>
+        <nav class="nav">
+            <a href="index.html" class="nav-link">Создать заявку</a>
+            <a href="dashboard.html" class="nav-link active">Дашборд</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container" id="content">
+        <h1 style="margin-bottom: 2rem;">📊 Аналитика AI HelpDesk</h1>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalTickets">0</div>
+                <div class="stat-label">Всего тикетов</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="autoResolved">0</div>
+                <div class="stat-label">Решено AI</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pendingTickets">0</div>
+                <div class="stat-label">Ожидают</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="autoRate">0%</div>
+                <div class="stat-label">Автоматизация</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="accuracy">85%</div>
+                <div class="stat-label">Точность AI</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avgTime">2.5s</div>
+                <div class="stat-label">Среднее время</div>
+            </div>
+        </div>
+
+        <!-- Tickets Table -->
+        <div class="card">
+            <div class="card-header">
+                <h2>📋 Последние обращения</h2>
+                <button class="btn btn-secondary" onclick="loadDashboard()">🔄 Обновить</button>
+            </div>
+
+            <table class="tickets-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Сообщение</th>
+                        <th>Отдел</th>
+                        <th>Приоритет</th>
+                        <th>Статус</th>
+                        <th>Обработка</th>
+                    </tr>
+                </thead>
+                <tbody id="ticketsBody">
+                    <tr>
+                        <td colspan="6" style="text-align: center; padding: 2rem;">
+                            <div class="loading"></div>
+                            <div style="margin-top: 1rem; color: var(--text-muted);">Загрузка данных...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Info Card -->
+        <div class="card"
+            style="margin-top: 2rem; background: linear-gradient(135deg, rgba(0,102,204,0.1), rgba(0,166,81,0.1));">
+            <h2>🎯 Цели KomekLine для Kazakhtelecom</h2>
+            <div class="stats-grid" style="margin-top: 1rem;">
+                <div class="stat-card" style="background: transparent; border: 1px solid var(--primary);">
+                    <div class="stat-value">50%+</div>
+                    <div class="stat-label">Автоматическое решение</div>
+                </div>
+                <div class="stat-card" style="background: transparent; border: 1px solid var(--secondary);">
+                    <div class="stat-value">0</div>
+                    <div class="stat-label">FTE на 1-й линии</div>
+                </div>
+                <div class="stat-card" style="background: transparent; border: 1px solid var(--accent);">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">Доступность</div>
+                </div>
+                <div class="stat-card" style="background: transparent; border: 1px solid var(--priority-medium);">
+                    <div class="stat-value">KZ+RU</div>
+                    <div class="stat-label">Языки</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KomekLine - AI HelpDesk для Kazakhtelecom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">📞</div>
+            KomekLine
+        </a>
+        <nav class="nav">
+            <a href="index.html" class="nav-link active">Создать заявку</a>
+            <a href="dashboard.html" class="nav-link">Дашборд</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>🤖 AI-Помощник Kazakhtelecom</h1>
+        <p>Опишите вашу проблему на русском или казахском языке. Искусственный интеллект классифицирует обращение и найдёт решение.</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="grid-2">
+            <!-- Форма создания тикета -->
+            <div class="card fade-in">
+                <div class="card-header">
+                    <h2>📝 Новое обращение</h2>
+                </div>
+                
+                <form id="ticketForm">
+                    <div class="form-group">
+                        <label class="form-label">Опишите проблему *</label>
+                        <textarea 
+                            class="form-textarea" 
+                            id="message" 
+                            placeholder="Например: Забыл пароль от корпоративной почты, не могу войти..."
+                            required
+                        ></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Email (опционально)</label>
+                        <input 
+                            type="email" 
+                            class="form-input" 
+                            id="email" 
+                            placeholder="your.email@kazakhtelecom.kz"
+                        >
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Телефон (опционально)</label>
+                        <input 
+                            type="tel" 
+                            class="form-input" 
+                            id="phone" 
+                            placeholder="+7 (7XX) XXX-XX-XX"
+                        >
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span id="btnText">🚀 Отправить</span>
+                        <span id="btnLoading" class="loading" style="display: none;"></span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Результат классификации -->
+            <div class="card fade-in" id="resultCard" style="display: none;">
+                <div class="card-header">
+                    <h2>📊 Результат анализа</h2>
+                    <span class="badge" id="ticketId"></span>
+                </div>
+                
+                <div id="resultContent">
+                    <!-- Заполняется через JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Примеры запросов -->
+        <div class="card fade-in" style="margin-top: 2rem;">
+            <div class="card-header">
+                <h2>💡 Примеры запросов</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card" onclick="fillExample('Забыл пароль от корпоративной почты')" style="cursor: pointer;">
+                    <div style="font-size: 2rem;">🔐</div>
+                    <div class="stat-label">Сброс пароля</div>
+                </div>
+                <div class="stat-card" onclick="fillExample('Не работает VPN, срочно нужен доступ к системе')" style="cursor: pointer;">
+                    <div style="font-size: 2rem;">🌐</div>
+                    <div class="stat-label">Проблемы с VPN</div>
+                </div>
+                <div class="stat-card" onclick="fillExample('Интернет не работает в офисе на 3 этаже')" style="cursor: pointer;">
+                    <div style="font-size: 2rem;">📶</div>
+                    <div class="stat-label">Сеть</div>
+                </div>
+                <div class="stat-card" onclick="fillExample('Құпия сөзімді ұмыттым, көмектесіңізші')" style="cursor: pointer;">
+                    <div style="font-size: 2rem;">🇰🇿</div>
+                    <div class="stat-label">Қазақша</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
